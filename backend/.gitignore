@@ -17,3 +17,7 @@ build/
 
 # Model files downloaded at run time: keep them in downloads/, out of Git.
 downloads/
+
+# The HumanEval+ comparison's store: your runs, in a design of your own
+# (HUMANEVAL.md). Commit them only after a key scan.
+runs/

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HumanEval+ comparison</title>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">HumanEval+ comparison</h1>
+      <p class="muted" id="store"></p>
+      <p class="notice" id="notice" hidden></p>
+      <div role="status">
+        <p class="status" id="status" hidden>
+          <span id="status-text"></span>
+          <button type="button" id="retry" hidden>Retry</button>
+        </p>
+      </div>
+
+      <h2>1. Choose the experiments</h2>
+      <div class="sides">
+        <section class="surface side" id="side-left" aria-label="Left side"></section>
+        <section class="surface side" id="side-right" aria-label="Right side"></section>
+      </div>
+      <p class="notice" id="comparison-note" hidden></p>
+
+      <h2>Tasks</h2>
+      <p class="muted" id="task-count"></p>
+      <div class="scroll">
+        <table class="tasks">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Left: base</th>
+              <th>Left: plus</th>
+              <th>Right: base</th>
+              <th>Right: plus</th>
+              <th>Both answered</th>
+              <th>Same prompt</th>
+            </tr>
+          </thead>
+          <tbody id="tasks"></tbody>
+        </table>
+      </div>
+
+      <h2 id="task-title">Steps 2 to 4: one task, side by side</h2>
+      <p class="muted" id="task-hint">Click a task in the list.</p>
+      <section id="task" hidden>
+        <details>
+          <summary>The task's prompt, from the dataset</summary>
+          <pre class="surface" id="task-prompt"></pre>
+        </details>
+        <div class="sides">
+          <div id="task-left"></div>
+          <div id="task-right"></div>
+        </div>
+      </section>
+
+      <section id="more" hidden>
+        <h2>More from the view-model</h2>
+        <p class="muted">Every further field of the view-model, as JSON, at its path.</p>
+        <pre class="surface" id="more-text"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/humaneval/main.ts"></script>
+  </body>
+</html>

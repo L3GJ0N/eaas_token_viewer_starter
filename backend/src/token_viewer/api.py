@@ -33,6 +33,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
 
 from token_viewer.controller import CommandError, Controller
+from token_viewer.humaneval.api import comparison_app
 from token_viewer.view_models import Message, Text, ViewModel
 from token_viewer.wiring import build_controller
 
@@ -163,3 +164,6 @@ def create_app(controller: Controller) -> FastAPI:
 # The app uvicorn serves. build_controller() in wiring.py decides which
 # controller it uses.
 app: FastAPI = create_app(build_controller())
+# The HumanEval+ comparison, outside create_app: its own routes, lock and
+# description at /api/humaneval/openapi.json (HUMANEVAL.md).
+app.mount("/api/humaneval", comparison_app())
