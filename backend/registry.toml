@@ -1,0 +1,51 @@
+# The experiments the comparison knows: one table per experiment.
+#
+# Starter: nothing reads this file yet. Yours: read it in your model with
+# tomllib, and add entries of your own. HUMANEVAL.md, section 3, explains
+# each field; every value here is what you send or what you claim, never a
+# measurement.
+#
+# A table's name is the experiment's name. Its fields:
+#   route            echo, nvidia_build or openrouter
+#   model            the model's id at that route; "reference" for the echo
+#   routing          optional, openrouter only: the provider object to send
+#   thinking         on, off or unavailable: what the switch means, not how
+#                    a route spells it
+#   prompt_template  the name of a prompt template, with its version
+#   declared         what you claim about the checkpoint: repository and
+#                    revision on Hugging Face, and the quantization
+#   sampling         exactly the fields to send, with their values; a field
+#                    left out is not sent, and the provider chooses it
+#   price            USD per million input and output tokens, with its source
+#                    and the day it was read
+
+[echo]
+route = "echo"
+model = "reference"
+thinking = "unavailable"
+prompt_template = "humaneval-chat-v1"
+
+[nemotron-nvidia-build-greedy]
+route = "nvidia_build"
+model = "nvidia/nemotron-3.5-lightning-30b-a3b"
+thinking = "off"
+prompt_template = "humaneval-chat-v1"
+
+[nemotron-nvidia-build-greedy.declared]
+# The revision the course repository's token_lab pins (tokenize_chat.py).
+# NVIDIA Build does not say which checkpoint it serves: this is a claim.
+repo = "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+revision = "bee7596271d1495f6992ae224aefde4410e816b8"
+quantization = "nvfp4"
+
+[nemotron-nvidia-build-greedy.sampling]
+temperature = 0.0
+top_p = 1.0
+seed = 1234
+max_tokens = 2048
+
+[nemotron-nvidia-build-greedy.price]
+input = 0.0
+output = 0.0
+source = "NVIDIA API Trial on build.nvidia.com: free, up to 40 requests per minute"
+read_on = "2026-11-29"

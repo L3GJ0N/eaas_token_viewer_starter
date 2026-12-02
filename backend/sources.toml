@@ -1,0 +1,70 @@
+# Where the comparison's data comes from: pinned URLs, sizes and SHA-256.
+#
+# Starter: nothing reads this file yet. Yours: download each file into
+# backend/downloads/, under the name in `file`, which is the last part of
+# its URL; Git ignores the folder. Check size and SHA-256 before you read a
+# file. Never re-host these files: point to them.
+# All values read on 29 November 2026.
+
+[humanevalplus]
+release = "evalplus/humanevalplus_release v0.1.10, 1 May 2024"
+page = "https://github.com/evalplus/humanevalplus_release/releases/tag/v0.1.10"
+license = "HumanEval+: Apache-2.0. HumanEval itself (openai/human-eval): MIT."
+
+[[humanevalplus.files]]
+name = "HumanEvalPlus.jsonl.gz"
+file = "HumanEvalPlus.jsonl.gz"
+url = "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz"
+bytes = 925932
+sha256 = "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101"
+
+[[humanevalplus.files]]
+name = "HumanEvalPlus-OriginFmt.jsonl.gz"
+file = "HumanEvalPlus-OriginFmt.jsonl.gz"
+url = "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus-OriginFmt.jsonl.gz"
+bytes = 1350689
+sha256 = "daa7661c8189924068069b0872a440b491edb60f8bdf431d5957adc88d18bae5"
+
+[[humanevalplus.files]]
+name = "HumanEvalPlus-Mini.jsonl.gz"
+file = "HumanEvalPlus-Mini.jsonl.gz"
+url = "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus-Mini.jsonl.gz"
+bytes = 57064
+sha256 = "91486741f1627101021fbe50523df08eebb5b0bf5e804b633dcd5ca3c14dbd2f"
+
+# The shared run: GPT-4's greedy answers to all 164 tasks, as EvalPlus
+# published them, with the counts EvalPlus publishes for them.
+[shared_run]
+name = "gpt-4_temp_0.0"
+file = "gpt-4_temp_0.0.zip"
+release = "evalplus/evalplus v0.1.0, 3 May 2023: Pre-Generated LLM Code Samples for HumanEval+"
+page = "https://github.com/evalplus/evalplus/releases/tag/v0.1.0"
+url = "https://github.com/evalplus/evalplus/releases/download/v0.1.0/gpt-4_temp_0.0.zip"
+bytes = 109561
+sha256 = "7281a89bfd683ec83ea8bdaf19e2c2d230cda2a4818ddb0761974a52f1172520"
+license = "EvalPlus: Apache-2.0"
+
+[shared_run.published]
+# pass@1 in percent, from EvalPlus's leaderboard, entry "GPT-4 (May 2023)":
+# 145 and 130 of 164 tasks. EvalPlus counts HumanEval/32 in both.
+humaneval = 88.4
+humanevalplus = 79.3
+source = "https://evalplus.github.io/results.json"
+
+# Two more sample sets of the same release, for the menu of step 5, with
+# their leaderboard entries "CodeLlama-7B" and "Mistral-7B".
+[[more_runs]]
+name = "code-llama-7b_temp_0.0"
+file = "code-llama-7b_temp_0.0.zip"
+url = "https://github.com/evalplus/evalplus/releases/download/v0.1.0/code-llama-7b_temp_0.0.zip"
+bytes = 133337
+sha256 = "3bebde78baf5b0ef1f7bbdb45bc31534195288abf20a691081ac91e11f6a42bf"
+published = { humaneval = 37.8, humanevalplus = 35.4 }
+
+[[more_runs]]
+name = "mistral-7b_temp_0.0"
+file = "mistral-7b_temp_0.0.zip"
+url = "https://github.com/evalplus/evalplus/releases/download/v0.1.0/mistral-7b_temp_0.0.zip"
+bytes = 131186
+sha256 = "5c66098f79234ec9e259145bf5c1f03070c2e6daa13e2833edf348ffbbebe24f"
+published = { humaneval = 28.7, humanevalplus = 23.8 }

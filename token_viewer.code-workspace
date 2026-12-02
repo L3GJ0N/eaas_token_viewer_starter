@@ -33,6 +33,14 @@
         // when this workspace is open.
         "compounds": [
             {
+                "name": "Full stack: back end + comparison page",
+                "configurations": [
+                    { "folder": "backend", "name": "Back end: uvicorn" },
+                    { "folder": "frontend", "name": "Comparison page: integrated browser" }
+                ],
+                "stopAll": true
+            },
+            {
                 "name": "Full stack: back end + browser",
                 "configurations": [
                     { "folder": "backend", "name": "Back end: uvicorn" },

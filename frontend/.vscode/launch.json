@@ -2,6 +2,13 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Comparison page: integrated browser",
+            "type": "editor-browser",
+            "request": "launch",
+            "url": "http://localhost:5173/humaneval.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
             "name": "Front end: integrated browser",
             "type": "editor-browser",
             "request": "launch",

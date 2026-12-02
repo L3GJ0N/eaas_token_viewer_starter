@@ -1,0 +1,12 @@
+[project]
+name = "humaneval-runner-env"
+version = "0.1.0"
+description = "The interpreter that runs model code for the HumanEval+ tests: numpy only, Python fixed"
+# Exactly one Python and one numpy, so that every verdict can name them and
+# verdicts of different machines compare. See README.md.
+requires-python = "==3.13.7"
+dependencies = ["numpy==2.5.5"]
+
+[tool.uv]
+# Not a package: only an environment for the runner's child processes.
+package = false
