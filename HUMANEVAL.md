@@ -58,9 +58,9 @@ uv sync
 humaneval = "token_viewer.humaneval.cli:main"
 ```
 
-to `backend/pyproject.toml`, with `main` in a module of your own, run `uv sync` once in `backend`, and start the command there, as `uv run humaneval ...`. Python's `argparse`, with one subcommand per stage, keeps the arguments readable. A command runs in the back end's environment, with `backend` as its working folder: paths such as `downloads/` are relative to it.
+to `backend/pyproject.toml`, with `main` in a module of your own, run `uv sync` once in `backend`, and start the command there, as `uv run humaneval ...`. Python's `argparse`, with one subcommand per stage, keeps the arguments readable. A command runs in the back end's environment, with `backend` as its working folder: paths such as `downloads/` are relative to it, and the runner environment lies at `../runner` from there.
 
-Your terminal commands: _yours, the commands and what each one does._
+Your terminal commands: _yours, the commands and what each one does. They live here, where the presentation starts; your README points here._
 
 **Debugging the comparison.** For one click, stop the back end, keep Vite running, and start **Full stack: back end + comparison page** under **Run and Debug**, as in section 3 of the README. First breakpoints: in the page, the handler for a click on a task, in `drawTasks` in `frontend/src/humaneval/main.ts`; in the back end, the route `select_task` in `humaneval/api.py`, then your controller's `select_task`.
 
@@ -76,11 +76,14 @@ For one grading, add a configuration of your own to `backend/.vscode/launch.json
     "python": "${workspaceFolder}/.venv/bin/python",
     "windows": { "python": "${workspaceFolder}/.venv/Scripts/python.exe" },
     "cwd": "${workspaceFolder}",
-    "console": "integratedTerminal"
+    "console": "integratedTerminal",
+    "envFile": ""
 }
 ```
 
-The runner's child process is a program of its own: the debugger stays in the parent. A breakpoint where your runner starts the child shows what it passes. To step through the child, give it a configuration of its own: the runner environment's interpreter as `python`, `${workspaceFolder}/../runner/.venv/Scripts/python.exe` on Windows and `${workspaceFolder}/../runner/.venv/bin/python` elsewhere; your child script as `program`; and as `args`, what your runner passes for one stored answer.
+This configuration starts your module as `python -m` does, so the module must end with `if __name__ == "__main__":` and a call of `main()` below it; `uv run humaneval` does not need these lines, the debugger does. Keep `"envFile": ""`, as **Back end: uvicorn** does: without it, the debugger loads `backend/.env` into the command's environment, and a runner that passes that environment on hands your keys to the model's code. Your commands read the key themselves (section 3).
+
+The runner's child process is a program of its own: the debugger stays in the parent. A breakpoint where your runner starts the child shows what it passes. To step through the child, give it a configuration of its own: the runner environment's interpreter as `python`, `${workspaceFolder}/../runner/.venv/Scripts/python.exe` on Windows and `${workspaceFolder}/../runner/.venv/bin/python` elsewhere; your child script as `program`; as `args`, what your runner passes for one stored answer; and `"envFile": ""` here too.
 
 ### Try the starter
 
@@ -125,11 +128,11 @@ The two routes to Nemotron 3.5 Lightning, as the course repository's [llm_infere
 | Reasoning text, when thinking is on | `message.reasoning_content` | `message.reasoning`, and `message.reasoning_details` with entries of type `reasoning.text` |
 | Reasoning tokens | `usage.completion_tokens_details.reasoning_tokens` | the same |
 
-With thinking off, NVIDIA Build sent no reasoning field and OpenRouter sent `"reasoning": null`; both counted 0 reasoning tokens. Read the current terms and limits of your route before a run; the task sheet names those of 29 November 2026.
+With thinking off, NVIDIA Build sent no reasoning field and OpenRouter sent `"reasoning": null`; both counted 0 reasoning tokens. Read the current terms and limits of your route before a run, on NVIDIA Build's [model page](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b) or in OpenRouter's [Limits](https://openrouter.ai/docs/api_reference/limits); the task sheet names those of 29 November 2026.
 
-**Your key.** Create it under **Settings > API keys** on [build.nvidia.com](https://build.nvidia.com/settings/api-keys), or under **API Keys** on [openrouter.ai](https://openrouter.ai); the course repository's walkthroughs show each screen (October 2026). Copy `backend/.env.example` to `backend/.env`, which Git ignores, and put the key after its name. Python does not read `.env` by itself: load it in your commands, for example with `python-dotenv` (`uv add python-dotenv` in `backend`, then `dotenv_values(".env")`), as `llm_inference` does. The back end needs no key: it never calls a provider.
+**Your key.** Create it under **Settings > API keys** on [build.nvidia.com](https://build.nvidia.com/settings/api-keys), or under **API Keys** on [openrouter.ai](https://openrouter.ai); the course repository's walkthroughs show each screen (October 2026). Copy `backend/.env.example` to `backend/.env`, which Git ignores, and put the key after its name. Python does not read `.env` by itself: load it in your commands, for example with `python-dotenv` (`uv add python-dotenv` in `backend`, then `from dotenv import dotenv_values` and `dotenv_values(".env")`), as `llm_inference` does. The back end needs no key: it never calls a provider.
 
-**Your HTTP client.** Add the one you use with `uv add requests` or `uv add openai` in `backend`. With Requests, `requests.post(url, headers=..., json=body, timeout=60)` retries nothing unless you add it. With the OpenAI SDK, `OpenAI(base_url=..., api_key=..., timeout=60, max_retries=0)` switches its retries off, and fields outside OpenAI's schema, such as `chat_template_kwargs` or `reasoning`, go into `extra_body`.
+**Your HTTP client.** Add the one you use with `uv add requests` or `uv add openai` in `backend`. Requests brings no type information of its own, so add it for the strict type check of section 8 too: `uv add --dev types-requests`. With Requests, `requests.post(url, headers=..., json=body, timeout=60)` retries nothing unless you add it. With the OpenAI SDK, `OpenAI(base_url=..., api_key=..., timeout=60, max_retries=0)` switches its retries off, and fields outside OpenAI's schema, such as `chat_template_kwargs` or `reasoning`, go into `extra_body`.
 
 The prompt template `humaneval-chat-v1` is one user message. Its content is the line `Complete the following Python function. Reply with the complete function in one Python code block.`, a blank line, a line with three backticks and `python`, the task's prompt exactly as the dataset holds it (it ends with a line break), and three backticks. A template of your own gets a name of its own.
 
@@ -183,7 +186,7 @@ Answers with status `error` or `missing` are not graded and do not enter a denom
 
 **From an answer to code.** The tests call a Python function; a chat answer is text. `extract_code` in `humaneval/extract.py` cuts the code out of an answer's content with three minimal rules: the first closed Python block; else the whole content, if it holds no backticks at all, as EvalPlus's archive does; else no code. On the echo's answers and on the shared run, these rules find the code. They are not enough everywhere: an answer can be right as text and still give no code, or the wrong code, because its form is not what the rules expect, and the verdict then blames the model for the parser's failure. Such false zeros change your counts and every comparison built on them. The extraction's tests show two such answers. Find more, decide what to do about them, give every change a new `EXTRACTOR_VERSION`, and never search the reasoning for code.
 
-Your runner executes model code. The task sheet lists what it must do: one child process of the runner environment per answer and oracle, a time limit, a fresh temporary folder, an environment without any key, and never in the back end's process. Start the runner environment's interpreter directly, `runner/.venv/Scripts/python.exe` on Windows and `runner/.venv/bin/python` elsewhere, never through `uv run` for each task.
+Your runner executes model code. The task sheet lists what it must do: one child process of the runner environment per answer and oracle, a time limit, a fresh temporary folder, an environment without any key, and never in the back end's process. Start the runner environment's interpreter directly, `runner/.venv/Scripts/python.exe` on Windows and `runner/.venv/bin/python` elsewhere, never through `uv run` for each task. These paths start at the repository folder: from a command in `backend`, they begin with `../runner`.
 
 The time limit: some plus tests take seconds even for the reference solution. The slowest, HumanEval/139, took 6 to 8 s on a recent laptop under load. Start with 30 s per task, or measure your echo run's slowest task and keep a wide margin; an echo task that times out is a limit to raise, not a fault of the model.
 
@@ -254,7 +257,7 @@ A made-up example: the first lines of a `run.json`, and one line of `answers.jso
  "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}, "reported_model": "reference", "reported_provider": null}}
 ```
 
-Before you hand a run on, search it for keys and for your own paths: the format never holds a header, but an error text can quote one, and a traceback names the folders of the machine it ran on, your user name among them.
+Before you hand a run on, search it for keys and for your own paths: the format holds no request header, and of the response headers only the text of `Retry-After`, but an error text can quote a header, and a traceback names the folders of the machine it ran on, your user name among them.
 
 ## 8. Checks
 
