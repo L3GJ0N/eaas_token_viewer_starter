@@ -284,5 +284,4 @@ Starter: four questions are left open on purpose. Decide them, and record what y
 | A command on the comparison page fails with HTTP 500 | Python raised an exception in your controller: a bug. uvicorn prints the traceback in its terminal. |
 | On Windows, an answer that prints characters such as emoji fails with `UnicodeEncodeError` and `'charmap'` | Not the model's fault: the child process writes to a pipe in the Windows code page. Start it in UTF-8 mode, with `-X utf8`, and read its output as UTF-8. |
 | On Windows, writing a file of your store fails with `PermissionError` and "WinError 5" | Another process, such as the back end reading the store, holds the target open. Keep files open only briefly, and try the replacement (`Path.replace`) again after a moment. |
-| In Git Bash, a path such as `/mnt/c/...` arrives as `C:/Program Files/Git/mnt/c/...` | Git Bash rewrites paths it passes to Windows programs. Set `MSYS_NO_PATHCONV=1` for that command. |
 | `uv sync` in `runner` cannot find Python 3.13.7 | uv downloads it when it may; otherwise run `uv python install 3.13.7` first. |
