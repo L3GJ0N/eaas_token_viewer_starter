@@ -1,6 +1,6 @@
 # HumanEval+ comparison
 
-The second exercise turns this repository into a small HumanEval+ comparison: a second page beside the token viewer, where two experiments stand side by side, task by task, in the four steps of a comparison. Choose the experiment, inspect the exact input, inspect the recorded output, check the executable verdict. Above each side, a provenance line says what was run and what was only declared. The task is in [HUMANEVAL_TASK.md](HUMANEVAL_TASK.md), in this repository, and [samples/](samples/) holds one task with two answers.
+The second exercise turns this repository into a small HumanEval+ comparison: a second page beside the token viewer, where two experiments stand side by side, task by task, in the four steps of a comparison. Choose the experiment, inspect the exact input, inspect the recorded output, check the executable verdict. Above each side, a provenance line says what was run and what was only declared. The task is in [HUMANEVAL_TASK.md](HUMANEVAL_TASK.md), in this repository, and [samples/](samples/) holds one task with its answers.
 
 Starter: like the token viewer, the comparison runs end to end before any of your code exists. A fake controller answers every command with made-up runs, verdicts and scores. Everything the task asks for can be done in Python, because the page shows whatever the view-model carries. In the code, notes that begin with `Yours:` mark where your work goes, as in the token viewer.
 
@@ -38,6 +38,8 @@ What the starter provides, and what is yours:
 
 Keep `humaneval/fake_controller.py` when your own controller works: the comparison's route tests use it. When you add a command to `ComparisonController` or a field to a view-model, add it to the fake too.
 
+The command `check` belongs to the menu item **Check**. Without that item, your controller's `check` raises `CommandError` with a sentence that says so; the page shows it as "HTTP 400" with your sentence.
+
 ## 2. Run it
 
 Start the back end as in section 1 of the [README](README.md#1-run-everything): it serves the comparison too. Start the page with `npm run dev` as there, and open <http://localhost:5173/humaneval.html>. The token viewer stays at <http://localhost:5173>. <http://127.0.0.1:8000/api/humaneval/docs> lists the comparison's routes.
@@ -49,9 +51,36 @@ cd runner
 uv sync
 ```
 
-To debug the comparison, stop the back end, keep Vite running, and start **Full stack: back end + comparison page** under **Run and Debug**, as in section 3 of the README.
+**Your terminal commands.** A command is a Python function that your back end's project names. Add a table such as
+
+```toml
+[project.scripts]
+humaneval = "token_viewer.humaneval.cli:main"
+```
+
+to `backend/pyproject.toml`, with `main` in a module of your own, run `uv sync` once in `backend`, and start the command there, as `uv run humaneval ...`. Python's `argparse`, with one subcommand per stage, keeps the arguments readable. A command runs in the back end's environment, with `backend` as its working folder: paths such as `downloads/` are relative to it.
 
 Your terminal commands: _yours, the commands and what each one does._
+
+**Debugging the comparison.** For one click, stop the back end, keep Vite running, and start **Full stack: back end + comparison page** under **Run and Debug**, as in section 3 of the README. First breakpoints: in the page, the handler for a click on a task, in `drawTasks` in `frontend/src/humaneval/main.ts`; in the back end, the route `select_task` in `humaneval/api.py`, then your controller's `select_task`.
+
+For one grading, add a configuration of your own to `backend/.vscode/launch.json`, like **Back end: uvicorn** but with your command's module and arguments, for example:
+
+```json
+{
+    "name": "Command: grade",
+    "type": "debugpy",
+    "request": "launch",
+    "module": "token_viewer.humaneval.cli",
+    "args": ["grade", "echo"],
+    "python": "${workspaceFolder}/.venv/bin/python",
+    "windows": { "python": "${workspaceFolder}/.venv/Scripts/python.exe" },
+    "cwd": "${workspaceFolder}",
+    "console": "integratedTerminal"
+}
+```
+
+The runner's child process is a program of its own: the debugger stays in the parent. A breakpoint where your runner starts the child shows what it passes. To step through the child, give it a configuration of its own: the runner environment's interpreter as `python`, `${workspaceFolder}/../runner/.venv/Scripts/python.exe` on Windows and `${workspaceFolder}/../runner/.venv/bin/python` elsewhere; your child script as `program`; and as `args`, what your runner passes for one stored answer.
 
 ### Try the starter
 
@@ -88,12 +117,19 @@ The two routes to Nemotron 3.5 Lightning, as the course repository's [llm_infere
 | | NVIDIA Build | OpenRouter |
 |---|---|---|
 | URL | `https://integrate.api.nvidia.com/v1/chat/completions` | `https://openrouter.ai/api/v1/chat/completions` |
+| `base_url` for the OpenAI SDK | `https://integrate.api.nvidia.com/v1` | `https://openrouter.ai/api/v1` |
 | `model` | `nvidia/nemotron-3.5-lightning-30b-a3b` | `nvidia/nemotron-3.5-lightning:free` |
 | Key in `backend/.env` | `NVIDIA_API_KEY` | `OPENROUTER_API_KEY` |
 | Header | `Authorization: Bearer` and the key | the same |
 | Thinking off | `"chat_template_kwargs": {"enable_thinking": false}` | `"reasoning": {"enabled": false}` |
+| Reasoning text, when thinking is on | `message.reasoning_content` | `message.reasoning`, and `message.reasoning_details` with entries of type `reasoning.text` |
+| Reasoning tokens | `usage.completion_tokens_details.reasoning_tokens` | the same |
 
-Read the current terms and limits of your route before a run; the task sheet names those of 29 November 2026.
+With thinking off, NVIDIA Build sent no reasoning field and OpenRouter sent `"reasoning": null`; both counted 0 reasoning tokens. Read the current terms and limits of your route before a run; the task sheet names those of 29 November 2026.
+
+**Your key.** Create it under **Settings > API keys** on [build.nvidia.com](https://build.nvidia.com/settings/api-keys), or under **API Keys** on [openrouter.ai](https://openrouter.ai); the course repository's walkthroughs show each screen (October 2026). Copy `backend/.env.example` to `backend/.env`, which Git ignores, and put the key after its name. Python does not read `.env` by itself: load it in your commands, for example with `python-dotenv` (`uv add python-dotenv` in `backend`, then `dotenv_values(".env")`), as `llm_inference` does. The back end needs no key: it never calls a provider.
+
+**Your HTTP client.** Add the one you use with `uv add requests` or `uv add openai` in `backend`. With Requests, `requests.post(url, headers=..., json=body, timeout=60)` retries nothing unless you add it. With the OpenAI SDK, `OpenAI(base_url=..., api_key=..., timeout=60, max_retries=0)` switches its retries off, and fields outside OpenAI's schema, such as `chat_template_kwargs` or `reasoning`, go into `extra_body`.
 
 The prompt template `humaneval-chat-v1` is one user message. Its content is the line `Complete the following Python function. Reply with the complete function in one Python code block.`, a blank line, a line with three backticks and `python`, the task's prompt exactly as the dataset holds it (it ends with a line break), and three backticks. A template of your own gets a name of its own.
 
@@ -138,7 +174,7 @@ Answers with status `error` or `missing` are not graded and do not enter a denom
 | `cut_off` | limits | the answer was cut off at `max_tokens` before usable code |
 | `timeout` | limits | the time limit was reached |
 | `memory_error` | limits | the process ran out of memory |
-| `environment_error` | environment | a module of the runner environment is missing, such as numpy; the module's name decides |
+| `environment_error` | environment | the runner environment's own package is missing: numpy, the only one it holds. A missing module of any other name is the model's `import_error` |
 | `test_load_error` | pipeline | the tests do not compile or load |
 | `no_result` | pipeline | the child process ended without a result |
 | `excluded` | none | these tests are not valid for this task |
@@ -151,7 +187,7 @@ Your runner executes model code. The task sheet lists what it must do: one child
 
 The time limit: some plus tests take seconds even for the reference solution. The slowest, HumanEval/139, took 6 to 8 s on a recent laptop under load. Start with 30 s per task, or measure your echo run's slowest task and keep a wide margin; an echo task that times out is a limit to raise, not a fault of the model.
 
-What this does not protect: a child process can read and write every file your account can, open network connections, and, on Windows, use all the memory there is. HumanEval+ answers are harmless in practice. A container, as the instructor's reference tool uses, would add these protections; this exercise does without one on purpose, and your README says so.
+What this does not protect: a child process can read and write every file your account can, open network connections, and, on Windows, use all the memory there is. HumanEval+ answers are harmless in practice. A container, as the instructor's evaluation tool uses, would add these protections; this exercise does without one on purpose, and your README says so.
 
 Ruff's security rules flag the runner, as they should: `S603` for starting a process, `S102` for `exec`. Expect them, and suppress them only line by line, with a comment that says why the line is safe enough, as a second comment after the directive, for example `# noqa: S603  # a fixed interpreter and script, no shell`. Ruff 0.17 refuses a colon after the code, as in `# noqa: S603: ...`, and then reports the line anyway. Never switch a rule off for a whole file.
 
@@ -162,7 +198,7 @@ Runs travel in one format of their own: from the member who has a key to the oth
 ```text
 <run>/
     run.json              the description
-    answers.jsonl         one line per task that has an answer record, in task order
+    answers.jsonl         one line per task that has an answer record, in the dataset's order
     verdicts/<short>/     one folder per verdict identity
         verdict.json      the verdict identity in full
         verdicts.jsonl    one line per task
@@ -188,10 +224,12 @@ A line of `answers.jsonl`:
 |---|---|
 | `task_id`, `prompt_sha256` | the task, and the SHA-256 of the UTF-8 bytes of the dataset's prompt the answer was given for, before any template, or `null` if not known |
 | `request` | the body as sent, without any header; `null` if not recorded |
-| `attempts` | each request: `n`, `sent_at`, `http_status`, `status` (`"answered"` or `"failed"`), `retry_after`, `seconds`, `error`, `response` as received |
+| `attempts` | each request: `n`, `sent_at`, `http_status`, `status` (`"answered"` or `"failed"`), `retry_after` (the `Retry-After` header's text as received, or `null`), `seconds`, `error`, `response` as received |
 | `final` | `status` (an answer status), `content`, `reasoning`, `reasoning_field`, `finish_reason`, `usage`, `reported_model`, `reported_provider` |
 
-`verdict.json` holds `format` (`"eaas-humaneval-verdicts"`), `version` (`1`), `hash`, `short` and `fields`: the generation identity, the oracle, the SHA-256 of the oracle's tests, the versions of your extraction and your runner, the time limit, and the runner environment's Python and numpy versions. A line of `verdicts.jsonl` holds `task_id`, `code_sha256`, `code`, `status`, `cause`, `seconds` and `detail`.
+An imported answer records only what its archive holds: `request` is `null`, `attempts` an empty list, `prompt_sha256` the prompt's hash only if you know which prompt the answer was given for, and in `final` the status, the content and `null` for everything else. `samples/humaneval_0_answer_imported.json` shows one.
+
+`verdict.json` holds `format` (`"eaas-humaneval-verdicts"`), `version` (`1`), `hash`, `short` and `fields`: the generation identity, the oracle, a SHA-256 of the oracle's test code (computed as you choose, so that it changes when the tests change), the versions of your extraction and your runner, the time limit, and the runner environment's Python and numpy versions. A line of `verdicts.jsonl` holds `task_id`, `code_sha256`, `code`, `status`, `cause`, `seconds` and `detail`.
 
 A made-up example: the first lines of a `run.json`, and one line of `answers.jsonl`, wrapped here for reading. Every value is invented.
 
@@ -235,7 +273,7 @@ npm run types:humaneval:check
 
 A group that starts from the template's version 2 has all of this already. A group that keeps a member's token viewer copies the comparison into that repository instead. Get the files of the template's `main` branch, for example with **Code > Download ZIP** on the template's page, and copy these into your repository, at the same paths:
 
-- `HUMANEVAL.md`, `HUMANEVAL_TASK.md` and `samples/`; `backend/registry.toml`, `backend/sources.toml`
+- `HUMANEVAL.md`, `HUMANEVAL_TASK.md` and `samples/`; `backend/registry.toml`, `backend/sources.toml`, `backend/.env.example`
 - `backend/src/token_viewer/humaneval/`, the whole folder
 - `backend/tests/test_humaneval_routes.py`, `backend/tests/test_humaneval_contract.py`, `backend/tests/test_humaneval_extract.py`
 - `frontend/humaneval.html`, `frontend/src/humaneval/`, the whole folder
@@ -274,7 +312,7 @@ Then three edits to files you have:
    },
    ```
 
-Recommended as well: `runs/` in `backend/.gitignore`, if your store lives there; and the debug configuration **Comparison page: integrated browser** in `frontend/.vscode/launch.json` with its compound in `token_viewer.code-workspace`, copied from the template. Then run every check of section 8. If your own tests restrict what `api.py` may import, as an architecture test or an import-linter contract can: right after these edits nothing breaks, because the comparison only reaches its fake. Once your comparison's model enters, extend the checks instead of loosening them. With import-linter, add `token_viewer.humaneval.api` and your comparison's terminal views as source modules of your views contract, allow exactly their import of `token_viewer.humaneval.wiring`, as for the token viewer's `wiring.py`, and add the comparison's controllers to your controllers contract.
+Needed for the presentation's breakpoints: the debug configuration **Comparison page: integrated browser** in `frontend/.vscode/launch.json` and its compound **Full stack: back end + comparison page** in `token_viewer.code-workspace`, copied from the template into the files you have. Recommended: `runs/` in `backend/.gitignore`, if your store lives there. Then run every check of section 8. If your own tests restrict what `api.py` may import, as an architecture test or an import-linter contract can: right after these edits nothing breaks, because the comparison only reaches its fake. Once your comparison's model enters, extend the checks instead of loosening them. With import-linter, add `token_viewer.humaneval.api` and your comparison's terminal views as source modules of your views contract, allow exactly their import of `token_viewer.humaneval.wiring`, as for the token viewer's `wiring.py`, and add the comparison's controllers to your controllers contract.
 
 ## 10. Decisions
 
