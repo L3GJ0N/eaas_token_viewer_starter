@@ -10,7 +10,7 @@ The comparison is a second MVC triple in the same repository:
 
 | Role | In this repository | May not |
 |---|---|---|
-| Model | _yours_: the store with its import and export, the registry, the identities, the routes to the providers, generating, extracting, the runner, counting | import a view, FastAPI or a UI library |
+| Model | _yours_: the store with its import and export, the registry, the identities, the routes to the providers, generating, extracting from the starter's `extract_code` on, the runner, counting | import a view, FastAPI or a UI library |
 | Controller | the interface in `humaneval/controller.py` and your class; `humaneval/wiring.py` chooses it | render anything, call a provider, run model code |
 | View | the page `frontend/humaneval.html` with its routes in `humaneval/api.py`; your terminal commands | contain domain logic |
 
@@ -30,10 +30,11 @@ What the starter provides, and what is yours:
 | Controller, `humaneval/controller.py` | the interface; a fake controller with a stand-in model in `humaneval/fake_controller.py` | your controller on your store, plugged in at `humaneval/wiring.py` |
 | Vocabulary, `humaneval/vocabulary.py` | the answer statuses, the causes with their owners, the oracles, the thinking values | use them, and detect each case |
 | Echo, `humaneval/echo.py` | a chat answer built from a task's prompt and reference solution | the echo route in your generate command |
+| Extraction, `humaneval/extract.py` | `extract_code`: three minimal rules that cut the code out of an answer, with tests in `backend/tests/test_humaneval_extract.py` | use it; find the answers it turns into false zeros, and improve it under a new version (section 6) |
 | Registry, `backend/registry.toml` | its format and two entries | reading it; entries of your own |
 | Sources, `backend/sources.toml` | pinned URLs, sizes, SHA-256, licences and published counts | downloading and checking |
 | Runner environment, `runner/` | Python 3.13.7 with numpy 2.5.5, locked | the runner and its child script |
-| Store, identities, provider clients, generation, extraction, runner, counting, import and export, terminal commands, their tests | nothing | everything |
+| Store, identities, provider clients, generation, runner, counting, import and export, terminal commands, their tests | nothing | everything |
 
 Keep `humaneval/fake_controller.py` when your own controller works: the comparison's route tests use it. When you add a command to `ComparisonController` or a field to a view-model, add it to the fake too.
 
@@ -132,6 +133,8 @@ Answers with status `error` or `missing` are not graded and do not enter a denom
 
 ## 6. The tests without Docker
 
+**From an answer to code.** The tests call a Python function; a chat answer is text. `extract_code` in `humaneval/extract.py` cuts the code out of an answer's content with three minimal rules: the first closed Python block; else the whole content, if it holds no backticks at all, as EvalPlus's archive does; else no code. On the echo's answers and on the shared run, these rules find the code. They are not enough everywhere: an answer can be right as text and still give no code, or the wrong code, because its form is not what the rules expect, and the verdict then blames the model for the parser's failure. Such false zeros change your counts and every comparison built on them. The extraction's tests show two such answers. Find more, decide what to do about them, give every change a new `EXTRACTOR_VERSION`, and never search the reasoning for code.
+
 Your runner executes model code. The task sheet lists what it must do: one child process of the runner environment per answer and oracle, a time limit, a fresh temporary folder, an environment without any key, and never in the back end's process. Start the runner environment's interpreter directly, `runner/.venv/Scripts/python.exe` on Windows and `runner/.venv/bin/python` elsewhere, never through `uv run` for each task.
 
 The time limit: some plus tests take seconds even for the reference solution. The slowest, HumanEval/139, took 6 to 8 s on a recent laptop under load. Start with 30 s per task, or measure your echo run's slowest task and keep a wide margin; an echo task that times out is a limit to raise, not a fault of the model.
@@ -222,7 +225,7 @@ A group that starts from the template's version 2 has all of this already. A gro
 
 - `HUMANEVAL.md`; `backend/registry.toml`, `backend/sources.toml`
 - `backend/src/token_viewer/humaneval/`, the whole folder
-- `backend/tests/test_humaneval_routes.py`, `backend/tests/test_humaneval_contract.py`
+- `backend/tests/test_humaneval_routes.py`, `backend/tests/test_humaneval_contract.py`, `backend/tests/test_humaneval_extract.py`
 - `frontend/humaneval.html`, `frontend/src/humaneval/`, the whole folder
 - `runner/`, the whole folder
 
@@ -267,7 +270,7 @@ Starter: four questions are left open on purpose. Decide them, and record what y
 
 - **Identity.** What belongs in your generation identity, and what only in the provenance? Do you recognise "already run" by the Hugging Face commit or by the weight files' hashes?
 - **Interruptions.** How does your run survive an interruption, and how do your files stay whole on Windows, where `os.replace` (or `Path.replace`, which the repository's Ruff rules ask for) fails while another process holds the target open?
-- **Oracles and extraction.** Which HumanEval+ file and field is which oracle, and how do you cut the code out of a chat answer?
+- **Oracles and extraction.** Which HumanEval+ file and field is which oracle? Which answers does the starter's extraction turn into false zeros, and what do you change?
 - **pass@1.** What does a pass@1 at n = 1 and temperature 0 tell you, and what does it not?
 
 ## 11. Troubleshooting
