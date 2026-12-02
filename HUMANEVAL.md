@@ -1,6 +1,6 @@
 # HumanEval+ comparison
 
-The second exercise turns this repository into a small HumanEval+ comparison: a second page beside the token viewer, where two experiments stand side by side, task by task, in the four steps of a comparison. Choose the experiment, inspect the exact input, inspect the recorded output, check the executable verdict. Above each side, a provenance line says what was run and what was only declared. The task is on the [task sheet](https://github.com/L3GJ0N/engineering_agentic_ai_systems_hs_aalen/blob/main/exercises/humaneval_compare/README.md) in the course repository.
+The second exercise turns this repository into a small HumanEval+ comparison: a second page beside the token viewer, where two experiments stand side by side, task by task, in the four steps of a comparison. Choose the experiment, inspect the exact input, inspect the recorded output, check the executable verdict. Above each side, a provenance line says what was run and what was only declared. The task is in [HUMANEVAL_TASK.md](HUMANEVAL_TASK.md), in this repository, and [samples/](samples/) holds one task with two answers.
 
 Starter: like the token viewer, the comparison runs end to end before any of your code exists. A fake controller answers every command with made-up runs, verdicts and scores. Everything the task asks for can be done in Python, because the page shows whatever the view-model carries. In the code, notes that begin with `Yours:` mark where your work goes, as in the token viewer.
 
@@ -72,7 +72,7 @@ All the data comes from the fake controller until `humaneval/wiring.py` builds y
 | `route` | `echo`, `nvidia_build` or `openrouter` |
 | `model` | the model's id at that route; `reference` for the echo |
 | `routing` | optional, OpenRouter only: the provider object to send, such as an order of endpoints without fallbacks |
-| `thinking` | `on`, `off` or `unavailable`: what the switch means, not how a route spells it. Each route spells it its own way, as `llm_inference` in the course repository shows |
+| `thinking` | `on`, `off` or `unavailable`: what the switch means, not how a route spells it. Each route spells it its own way, as the table of the two routes below shows |
 | `prompt_template` | the name of a prompt template, with its version |
 | `declared` | what you claim about the checkpoint: `repo` and `revision` on Hugging Face, and the `quantization` |
 | `sampling` | exactly the fields to send, with their values; a field left out is not sent, and the provider chooses it. The fields that count as sampling and length, for "not sent" on the page: `temperature`, `top_p`, `top_k`, `min_p`, `presence_penalty`, `frequency_penalty`, `repetition_penalty`, `seed`, `max_tokens` |
@@ -82,6 +82,18 @@ The starter ships two entries:
 
 - `echo`: the route that answers every task with its own reference solution (section 4).
 - `nemotron-nvidia-build-greedy`: Nemotron 3.5 Lightning on NVIDIA Build, thinking off, temperature 0, `top_p` 1, `seed` 1234, `max_tokens` 2048. It declares the NVFP4 repository at the revision the course repository's `token_lab` pins, in [tokenize_chat.py](https://github.com/L3GJ0N/engineering_agentic_ai_systems_hs_aalen/blob/main/token_lab/src/eaas_token_lab/tokenize_chat.py). NVIDIA Build does not say which checkpoint it serves, so this is a claim.
+
+The two routes to Nemotron 3.5 Lightning, as the course repository's [llm_inference](https://github.com/L3GJ0N/engineering_agentic_ai_systems_hs_aalen/tree/main/llm_inference) shows them, with one request each on 29 November 2026:
+
+| | NVIDIA Build | OpenRouter |
+|---|---|---|
+| URL | `https://integrate.api.nvidia.com/v1/chat/completions` | `https://openrouter.ai/api/v1/chat/completions` |
+| `model` | `nvidia/nemotron-3.5-lightning-30b-a3b` | `nvidia/nemotron-3.5-lightning:free` |
+| Key in `backend/.env` | `NVIDIA_API_KEY` | `OPENROUTER_API_KEY` |
+| Header | `Authorization: Bearer` and the key | the same |
+| Thinking off | `"chat_template_kwargs": {"enable_thinking": false}` | `"reasoning": {"enabled": false}` |
+
+Read the current terms and limits of your route before a run; the task sheet names those of 29 November 2026.
 
 The prompt template `humaneval-chat-v1` is one user message. Its content is the line `Complete the following Python function. Reply with the complete function in one Python code block.`, a blank line, a line with three backticks and `python`, the task's prompt exactly as the dataset holds it (it ends with a line break), and three backticks. A template of your own gets a name of its own.
 
@@ -223,7 +235,7 @@ npm run types:humaneval:check
 
 A group that starts from the template's version 2 has all of this already. A group that keeps a member's token viewer copies the comparison into that repository instead. Get the files of the template at the tag `v2-humaneval`, for example with **Code > Download ZIP** on the tag's page, and copy these into your repository, at the same paths:
 
-- `HUMANEVAL.md`; `backend/registry.toml`, `backend/sources.toml`
+- `HUMANEVAL.md`, `HUMANEVAL_TASK.md` and `samples/`; `backend/registry.toml`, `backend/sources.toml`
 - `backend/src/token_viewer/humaneval/`, the whole folder
 - `backend/tests/test_humaneval_routes.py`, `backend/tests/test_humaneval_contract.py`, `backend/tests/test_humaneval_extract.py`
 - `frontend/humaneval.html`, `frontend/src/humaneval/`, the whole folder
