@@ -1,0 +1,16 @@
+{
+  "task_id": "HumanEval/0",
+  "prompt_sha256": null,
+  "request": null,
+  "attempts": [],
+  "final": {
+    "status": "ok",
+    "content": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for i, first in enumerate(numbers):\n        for second in numbers[i + 1:]:\n            if abs(first - second) < threshold:\n                return True\n    return False\n",
+    "reasoning": null,
+    "reasoning_field": null,
+    "finish_reason": null,
+    "usage": null,
+    "reported_model": null,
+    "reported_provider": null
+  }
+}

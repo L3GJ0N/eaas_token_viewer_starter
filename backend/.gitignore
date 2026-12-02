@@ -10,7 +10,7 @@ dist/
 build/
 *.egg-info/
 
-# Personal credentials. This project needs none, but never share them.
+# Provider keys live in .env (see .env.example): never commit them.
 .env
 .env.*
 !.env.example
@@ -19,5 +19,6 @@ build/
 downloads/
 
 # The HumanEval+ comparison's store: your runs, in a design of your own
-# (HUMANEVAL.md). Commit them only after a key scan.
+# (HUMANEVAL.md). It stays out of Git; a run you share goes out as an export,
+# committed only after a key scan (HUMANEVAL.md, section 7).
 runs/

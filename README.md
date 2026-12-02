@@ -6,7 +6,7 @@ In class, your group presents what it achieved, in 10 minutes: run it from this 
 
 Starter: this repository is a shell that runs end to end before any token logic exists: a fake controller answers every command with made-up data. The task is on the [task sheet](https://github.com/L3GJ0N/engineering_agentic_ai_systems_hs_aalen/blob/main/exercises/token_viewer/README.md) in the course repository, and its [samples](https://github.com/L3GJ0N/engineering_agentic_ai_systems_hs_aalen/tree/main/exercises/token_viewer/samples) hold the course request's messages. Everything the task asks for can be done in Python: the page shows whatever the view-model carries. [GUIDE.md](GUIDE.md) says what the starter provides and what is yours, what to try first, how to debug it, and why its versions are pinned. In the code, notes that begin with `Yours:` mark where your work goes.
 
-Starter: the second exercise turns this repository into a small HumanEval+ comparison, a second page beside the token viewer. [HUMANEVAL.md](HUMANEVAL.md) says what it adds, how to run it and what is yours; the task is in [HUMANEVAL_TASK.md](HUMANEVAL_TASK.md).
+Starter: the second exercise turns this repository into a small HumanEval+ comparison, a second page beside the token viewer. [HUMANEVAL.md](HUMANEVAL.md) says what it adds, how to run it and what is yours; the task is in [HUMANEVAL_TASK.md](HUMANEVAL_TASK.md). In a repository made for the second exercise, the token viewer's _Yours_ lines and Starter notes below stay as they are: the comparison gets a README section of its own, as the task sheet's "What your README holds" lists, and the presentation runs from HUMANEVAL.md.
 
 ## 1. Run everything
 

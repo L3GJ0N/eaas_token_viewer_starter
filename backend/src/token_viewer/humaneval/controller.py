@@ -69,7 +69,9 @@ class ComparisonController(ABC):
         """Check one side's experiment: declared revision, today's state, run.
 
         A short command: it may ask Hugging Face, without a key, and keeps the
-        result with a timestamp, but it starts no run.
+        result with a timestamp, but it starts no run. It belongs to the menu
+        item Check; without that item, raise CommandError with a sentence that
+        says so (HUMANEVAL.md, section 1).
 
         Args:
             side: The side whose experiment to check.
