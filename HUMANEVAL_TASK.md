@@ -28,7 +28,7 @@ Reasoning stays out of your comparisons; only question 7's menu item and the ext
 
 ## Get started
 
-The comparison is version 2 of the starter template, [L3GJ0N/eaas_token_viewer_starter](https://github.com/L3GJ0N/eaas_token_viewer_starter), at the tag `v2-humaneval`. Groups change during the semester, so there are two ways in, and both lead to the same layout:
+The comparison is version 2 of the starter template, [L3GJ0N/eaas_token_viewer_starter](https://github.com/L3GJ0N/eaas_token_viewer_starter), on its `main` branch. Groups change during the semester, so there are two ways in, and both lead to the same layout:
 
 - **A fresh repository.** One member creates it with **Use this template** on the template's page, as in the first exercise, and adds the others as collaborators. It has the token viewer's starter and the comparison.
 - **A member's token viewer.** Keep that repository and copy the comparison into it: [HUMANEVAL.md, section 9](HUMANEVAL.md#9-adding-the-comparison-to-an-existing-repository) lists the files and the three small edits to files you have. Your token viewer keeps working; the comparison needs no finished token viewer.

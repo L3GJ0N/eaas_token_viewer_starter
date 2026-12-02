@@ -233,7 +233,7 @@ npm run types:humaneval:check
 
 ## 9. Adding the comparison to an existing repository
 
-A group that starts from the template's version 2 has all of this already. A group that keeps a member's token viewer copies the comparison into that repository instead. Get the files of the template at the tag `v2-humaneval`, for example with **Code > Download ZIP** on the tag's page, and copy these into your repository, at the same paths:
+A group that starts from the template's version 2 has all of this already. A group that keeps a member's token viewer copies the comparison into that repository instead. Get the files of the template's `main` branch, for example with **Code > Download ZIP** on the template's page, and copy these into your repository, at the same paths:
 
 - `HUMANEVAL.md`, `HUMANEVAL_TASK.md` and `samples/`; `backend/registry.toml`, `backend/sources.toml`
 - `backend/src/token_viewer/humaneval/`, the whole folder
