@@ -24,7 +24,7 @@ What the starter provides, and what is yours:
 
 | Part | The starter provides | Yours |
 |---|---|---|
-| Page, `frontend/humaneval.html` and `frontend/src/humaneval/` | two sides, the four steps, the provenance line, the task list, the notices; every further field of the view-model as JSON | nothing: change it only for nicer drawing |
+| Page, `frontend/humaneval.html` and `frontend/src/humaneval/` | two sides, the four steps, the provenance line, the task list, the notices; every further field of the view-model as JSON | nothing: change it as you like |
 | Routes, `backend/src/token_viewer/humaneval/api.py` | five routes with their own lock, 400 and 422 answers | routes for the commands you add |
 | View-models, `humaneval/view_models.py` | a first version | extend them, then regenerate the types |
 | Controller, `humaneval/controller.py` | the interface; a fake controller with a stand-in model in `humaneval/fake_controller.py` | your controller on your store, plugged in at `humaneval/wiring.py` |

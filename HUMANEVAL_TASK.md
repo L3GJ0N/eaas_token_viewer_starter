@@ -1,5 +1,28 @@
 # Exercise: a HumanEval+ comparison
 
+## In short
+
+Build a tool that shows how well two models write code. It sends the 164 tasks of HumanEval+ to the course model, Nemotron, stores every answer, runs each task's unit tests on the answers, and sets Nemotron beside GPT-4's published answers, task by task, on the page the starter gives you. In five steps, each of which ends with something that runs:
+
+1. **Store:** every answer on disk; a stored answer is never requested again. The echo answers every task without a model, so you start without a key.
+2. **Test:** each answer against the base tests and the plus tests, in a child process of its own.
+3. **Nemotron:** a run of at least 20 tasks, with your own client.
+4. **Compare:** Nemotron against GPT-4 on the page, and a run exported to the other members.
+5. **Your own part:** at least two items of the menu, and a small research question that your tool answers.
+
+You present your repository live in class, in 10 minutes; its README records your decisions.
+
+Fixed are only these rules:
+
+- Model code runs in a child process with a time limit, in a temporary folder, without keys, never in the back end.
+- Keys stay out of code, commits, runs and prompts.
+- Thinking stays off, except in experiments about thinking, and every pass@1 names its denominator.
+- AI tools give you hints, not your solution; every prompt goes into `AI_USAGE.md`.
+
+**How you build it is yours.** The rest of this sheet and `HUMANEVAL.md` describe one way through, in detail, because the exercise is hard: use them as a map, not as a recipe. Where you see a better way, take it: another design, another model, a question of your own, a page that draws more. Your README says what you did differently and why.
+
+## The task in detail
+
 This task sheet is part of your repository, beside `HUMANEVAL.md`, the guide to the comparison, and `samples/`, one task with its answers. Apart from the downloads that `backend/sources.toml` pins, your provider key, your route's current terms, and the pages that single choices and menu items name, everything the exercise needs is here. Its current version is always on the template's `main`, [HUMANEVAL_TASK.md](https://github.com/L3GJ0N/eaas_token_viewer_starter/blob/main/HUMANEVAL_TASK.md); a correction during the semester is made there.
 
 Turn your group's repository into a small HumanEval+ comparison. Run HumanEval+ on the course model, Nemotron 3.5 Lightning, yourselves, and store every answer, so that a task with an answer is never requested again unless you repeat a run on purpose. Import a shared run, GPT-4's answers to the same 164 tasks as EvalPlus published them. Run the HumanEval+ tests on the stored answers, with the base tests and the extended plus tests, and compare your counts for GPT-4 with the ones EvalPlus publishes. Then compare your Nemotron run with the shared run side by side, task by task, on the page the starter gives you: which input each model received, what it wrote, and what the tests decided. Above each side, a provenance line says what was run and what was only declared.
