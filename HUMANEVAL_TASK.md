@@ -1,6 +1,6 @@
 # Exercise: a HumanEval+ comparison
 
-This task sheet is part of your repository, beside `HUMANEVAL.md`, the guide to the comparison, and `samples/`, one task with its answers. Apart from the downloads that `backend/sources.toml` pins, your provider key, and the pages that single menu items name, everything the exercise needs is here. Its current version is always on the template's `main`, [HUMANEVAL_TASK.md](https://github.com/L3GJ0N/eaas_token_viewer_starter/blob/main/HUMANEVAL_TASK.md); a correction during the semester is made there.
+This task sheet is part of your repository, beside `HUMANEVAL.md`, the guide to the comparison, and `samples/`, one task with its answers. Apart from the downloads that `backend/sources.toml` pins, your provider key, your route's current terms, and the pages that single choices and menu items name, everything the exercise needs is here. Its current version is always on the template's `main`, [HUMANEVAL_TASK.md](https://github.com/L3GJ0N/eaas_token_viewer_starter/blob/main/HUMANEVAL_TASK.md); a correction during the semester is made there.
 
 Turn your group's repository into a small HumanEval+ comparison. Run HumanEval+ on the course model, Nemotron 3.5 Lightning, yourselves, and store every answer, so that a task with an answer is never requested again unless you repeat a run on purpose. Import a shared run, GPT-4's answers to the same 164 tasks as EvalPlus published them. Run the HumanEval+ tests on the stored answers, with the base tests and the extended plus tests, and compare your counts for GPT-4 with the ones EvalPlus publishes. Then compare your Nemotron run with the shared run side by side, task by task, on the page the starter gives you: which input each model received, what it wrote, and what the tests decided. Above each side, a provenance line says what was run and what was only declared.
 
@@ -33,7 +33,7 @@ Reasoning stays out of your comparisons; only question 7's menu item and the ext
 The comparison is version 2 of the starter template, [L3GJ0N/eaas_token_viewer_starter](https://github.com/L3GJ0N/eaas_token_viewer_starter), on its `main` branch. Groups change during the semester, so there are two ways in, and both lead to the same layout:
 
 - **A fresh repository.** One member creates it with **Use this template** on the template's page, as in the first exercise, and adds the others as collaborators. It has the token viewer's starter and the comparison.
-- **A member's token viewer.** Keep that repository and copy the comparison into it: [HUMANEVAL.md, section 9](HUMANEVAL.md#9-adding-the-comparison-to-an-existing-repository) lists the files and the three small edits to files you have. Your token viewer keeps working; the comparison needs no finished token viewer.
+- **A member's token viewer.** Keep that repository and copy the comparison into it: [HUMANEVAL.md, section 9](HUMANEVAL.md#9-adding-the-comparison-to-an-existing-repository) lists the files, the three small edits to files you have, and the debug configuration the presentation needs. Your token viewer keeps working; the comparison needs no finished token viewer.
 
 Then, in your repository, following [HUMANEVAL.md, section 2](HUMANEVAL.md#2-run-it):
 
@@ -139,7 +139,7 @@ If your provenance line names the checkpoint NVIDIA Build served, check where th
 - A second Nemotron experiment of your own, on the same tasks, compared with the first: the card's sampling, another route, another prompt template or another `max_tokens`. Done when both runs are graded and side by side on the page, and your README says what changed and what it did to pass@1.
 - A second sample set from EvalPlus's release v0.1.0, from `sources.toml` or another of the release: graded and compared with its published counts. Done when it is imported, graded with both oracles and on the page, and your README sets your counts beside the published ones and explains every difference.
 - Tasks of your own: at least five, in a JSONL file of your own in HumanEval+'s shape: `task_id`, `prompt`, `entry_point`, a `canonical_solution` that continues the `prompt` (the echo joins the two), and one `test` your runner can run. Your runs name the file and its SHA-256 as their dataset. Grade the test as base; plus has none and lists the tasks as excluded. Done when the echo passes all of them and a Nemotron run of them is graded and shown beside the echo run. Does your pipeline work beyond HumanEval+?
-- A Qwen model, such as Qwen3.6, through OpenRouter with a pinned endpoint, with credits of your own; thinking off, as for Nemotron. Qwen3.6's id there is `qwen/qwen3.6-35b-a3b`; the registry's `routing` holds the provider object that pins an endpoint, such as `{"order": ["coreweave/fp8"], "allow_fallbacks": false}` (an endpoint listed on 29 November 2026: check the model's endpoint list on the day). Done when a run of at least 20 tasks is graded and beside your Nemotron run on the page, with the endpoint in its provenance.
+- A Qwen model, such as Qwen3.6, through OpenRouter with a pinned endpoint, with credits of your own; thinking off, as for Nemotron. Qwen3.6's id there is `qwen/qwen3.6-35b-a3b`; the registry's `routing` holds the provider object that pins an endpoint, such as `{"order": ["coreweave/fp8"], "allow_fallbacks": false}` (an endpoint listed on 29 November 2026: check the model's endpoint list on the day, which OpenRouter's API gives without a key at `https://openrouter.ai/api/v1/models/<id>/endpoints`). Done when a run of at least 20 tasks is graded and beside your Nemotron run on the page, with the endpoint in its provenance.
 - A deliberate repeat of your Nemotron run: a second run of the same identity that bypasses reuse, and "N run(s), M distinct answer set(s)" on the page. Done when the page shows both runs and the count, and your README says what the count means for one pass@1.
 - **Check** on the page: the declared revision against today's commit and the weight files' hashes, from the Hugging Face API without a key, cached with a time stamp. The API answers at `https://huggingface.co/api/models/<repository>/revision/<revision>?blobs=true`: the commit as `sha`, and for each weight file its SHA-256 under `lfs`; with `main` as the revision, today's commit. Done when **Check** shows, for each side, today's commit, whether the weight files are the same, and the time of the answer.
 - A verdict cache for identical code, with reused verdicts marked. Done when a second grading of the same code reuses its verdict, marked on the page or in your status command, and your README says when reuse is safe.
@@ -157,7 +157,7 @@ If your provenance line names the checkpoint NVIDIA Build served, check where th
 
 ## Where you choose
 
-1. **Your route to Nemotron:** NVIDIA Build, or OpenRouter's free variant `nvidia/nemotron-3.5-lightning:free`. On 29 November 2026, NVIDIA Build stated up to 40 requests per minute and 10,000 per day; OpenRouter's free variants allowed 20 per minute and 50 per day without purchased credits. Both can change: read the current terms before a run, and do not rely on any access staying free.
+1. **Your route to Nemotron:** NVIDIA Build, or OpenRouter's free variant `nvidia/nemotron-3.5-lightning:free`. On 29 November 2026, NVIDIA Build stated up to 40 requests per minute and 10,000 per day; OpenRouter's free variants allowed 20 per minute and 50 per day without purchased credits. Both can change: read the current terms before a run, on NVIDIA Build's [model page](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b) or in OpenRouter's [Limits](https://openrouter.ai/docs/api_reference/limits), and do not rely on any access staying free.
 2. **Your Nemotron experiment:** the starter's greedy entry, or the model card's sampling (the card of the declared repository, [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4); its values, and the day you read them, in your README), another prompt template, another `max_tokens`; thinking stays off.
 3. **Your store's design**, with a reason.
 4. **Your checkpoint key:** the Hugging Face commit or the weight files' SHA-256, with a reason; the menu item **Check** names the API that gives both.
@@ -193,17 +193,18 @@ Each group presents in class, in 10 minutes, from its own repository, live: the 
 
 Your README's section for the comparison is the written record your presentation relies on. It holds, in the order of the steps:
 
-1. **How to run it:** the back end, the page, and your terminal commands with what each does (`HUMANEVAL.md`, section 2, has a place for them too).
+1. **How to run it:** the back end, the page, and a pointer to your terminal commands, which you write with what each does in `HUMANEVAL.md`, section 2, where the presentation starts.
 2. **What works**, step by step, and what does not yet.
 3. **Step 1:** your store's design and how reuse and an interrupted call work.
 4. **Step 2:** which task is left out of plus, and why; your extraction's versions and what each changed; your counts for the shared run beside EvalPlus's, with every difference explained.
 5. **Step 3:** your route and your experiment; how a call deals with failures; any task that came back with reasoning, and why.
 6. **Step 4:** how an export reaches the other members.
-7. **The four decisions** that `HUMANEVAL.md`, section 10, leaves open: identity, interruptions, oracles and extraction, pass@1.
-8. **Your choices** with their reasons, as "Where you choose" lists them, the model card's values and the day you read them included if you chose them.
-9. **What your runner does not protect.**
-10. **Your menu items**, each with what its done line asks for.
-11. **Your research question** and its answer.
+7. **Where MVC fits:** your comparison's model, controllers and views, as `HUMANEVAL.md`, section 1, divides them, and the one change in `humaneval/wiring.py` that put your controller behind the page.
+8. **The four decisions** that `HUMANEVAL.md`, section 10, leaves open: identity, interruptions, oracles and extraction, pass@1.
+9. **Your choices** with their reasons, as "Where you choose" lists them, the model card's values and the day you read them included if you chose them.
+10. **What your runner does not protect.**
+11. **Your menu items**, each with what its done line asks for.
+12. **Your research question** and its answer.
 
 The AI-use log stays in `AI_USAGE.md`.
 
