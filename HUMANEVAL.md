@@ -278,6 +278,7 @@ A group that starts from the template's version 2 has all of this already. A gro
 - `backend/tests/test_humaneval_routes.py`, `backend/tests/test_humaneval_contract.py`, `backend/tests/test_humaneval_extract.py`
 - `frontend/humaneval.html`, `frontend/src/humaneval/`, the whole folder
 - `runner/`, the whole folder
+- `SETUP_PROMPT.md`, in place of yours if you have one: the new one also sets up the runner and the comparison page
 
 Then three edits to files you have:
 
@@ -312,7 +313,7 @@ Then three edits to files you have:
    },
    ```
 
-Needed for the presentation's breakpoints: the debug configuration **Comparison page: integrated browser** in `frontend/.vscode/launch.json` and its compound **Full stack: back end + comparison page** in `token_viewer.code-workspace`, copied from the template into the files you have. Recommended: `runs/` in `backend/.gitignore`, if your store lives there. Then run every check of section 8. If your own tests restrict what `api.py` may import, as an architecture test or an import-linter contract can: right after these edits nothing breaks, because the comparison only reaches its fake. Once your comparison's model enters, extend the checks instead of loosening them. With import-linter, add `token_viewer.humaneval.api` and your comparison's terminal views as source modules of your views contract, allow exactly their import of `token_viewer.humaneval.wiring`, as for the token viewer's `wiring.py`, and add the comparison's controllers to your controllers contract.
+Needed for the presentation's breakpoints: the debug configuration **Comparison page: integrated browser** in `frontend/.vscode/launch.json` and its compound **Full stack: back end + comparison page** in `token_viewer.code-workspace`, copied from the template into the files you have. Recommended, in `backend/.gitignore`: `runs/`, if your store lives there, and the template's comment above `.env` in place of yours, which says the project needs no credentials. Then run every check of section 8. If your own tests restrict what `api.py` may import, as an architecture test or an import-linter contract can: right after these edits nothing breaks, because the comparison only reaches its fake. Once your comparison's model enters, extend the checks instead of loosening them. With import-linter, add `token_viewer.humaneval.api` and your comparison's terminal views as source modules of your views contract, allow exactly their import of `token_viewer.humaneval.wiring`, as for the token viewer's `wiring.py`, and add the comparison's controllers to your controllers contract.
 
 ## 10. Decisions
 
