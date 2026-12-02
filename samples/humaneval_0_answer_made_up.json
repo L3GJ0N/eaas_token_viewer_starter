@@ -1,0 +1,76 @@
+{
+  "task_id": "HumanEval/0",
+  "prompt_sha256": "00b2e074e127a6a9d1376278bef732933760ab706057ec755a8c2642217b557a",
+  "request": {
+    "model": "made-up/model",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Complete the following Python function. Reply with the complete function in one Python code block.\n\n```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n```"
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "sent_at": "2026-12-01T10:15:00+01:00",
+      "http_status": 429,
+      "status": "failed",
+      "retry_after": "20",
+      "seconds": 0.4,
+      "error": "HTTP 429: rate limit exceeded",
+      "response": {
+        "error": {
+          "message": "Rate limit exceeded: try again in 20 seconds.",
+          "code": 429
+        }
+      }
+    },
+    {
+      "n": 2,
+      "sent_at": "2026-12-01T10:21:07+01:00",
+      "http_status": 200,
+      "status": "answered",
+      "retry_after": null,
+      "seconds": 3.8,
+      "error": null,
+      "response": {
+        "id": "made-up-0001",
+        "object": "chat.completion",
+        "created": 1796116871,
+        "model": "made-up/model",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Here is the completed function:\n\n```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for i, first in enumerate(numbers):\n        for second in numbers[i + 1:]:\n            if abs(first - second) < threshold:\n                return True\n    return False\n```\n\nIt compares every pair of numbers once and returns True as soon as two of them are closer than the threshold."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 150,
+          "completion_tokens": 98,
+          "total_tokens": 248
+        }
+      }
+    }
+  ],
+  "final": {
+    "status": "ok",
+    "content": "Here is the completed function:\n\n```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for i, first in enumerate(numbers):\n        for second in numbers[i + 1:]:\n            if abs(first - second) < threshold:\n                return True\n    return False\n```\n\nIt compares every pair of numbers once and returns True as soon as two of them are closer than the threshold.",
+    "reasoning": null,
+    "reasoning_field": null,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 150,
+      "completion_tokens": 98,
+      "total_tokens": 248
+    },
+    "reported_model": "made-up/model",
+    "reported_provider": null
+  }
+}
